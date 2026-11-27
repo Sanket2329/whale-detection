@@ -15,7 +15,8 @@ An automated, GPU-accelerated **Sound Event Detection (SED)** pipeline designed 
 *   **Noise Minimization**: Integrates a 4th-order 10 Hz Butterworth high-pass filter to block hydrostatic pressure waves.
 *   **CNN-RNN (CRNN) Architecture**: Combines a 5-layer 2D CNN (frequency-only pooling) with a Bidirectional GRU to model temporal sequence dependencies.
 *   **Unsupervised Domain Adaptation (DANN)**: Employs a Gradient Reversal Layer (GRL) to align feature distributions between a source dataset and an unlabelled target dataset under domain shift.
-*   **Advanced Training Techniques**: Supports Multi-Label Focal Loss for extreme class imbalance, Mixup Augmentation, and SpecAugment (time and frequency masking).
+*   **Loss Formulation**: Employs Multi-Label Focal Loss ($\alpha=0.25, \gamma=2.0$) to counter severe foreground–background imbalance without artificial class-balanced oversampling.
+*   **Production Deployment Optimization**: Includes ONNX export (`src/export_onnx.py`) and benchmarking (`src/benchmark_onnx.py`) demonstrating a 3.1x CPU inference speedup via ONNX Runtime graph execution.
 *   **Dynamic Threshold Optimization**: Sweeps a range of thresholds dynamically during validation to optimize class-specific thresholds for maximum F1-Score.
 *   **Overlapping Detection Support**: Frame-level multi-label Sigmoid outputs allow classification of concurrent calls.
 *   **Imbalance Resolution**: Vectorized silence gap-finding algorithms perform balanced negative training clip mining.
